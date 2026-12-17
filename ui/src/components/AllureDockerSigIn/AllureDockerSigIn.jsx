@@ -14,7 +14,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 import { withRouter } from "../../utility/withRouter";
 import { setRoles } from "../../utility/user-actions";
 import { redirectRoot } from "../../utility/navigate";
@@ -171,12 +171,14 @@ class AllureDockerSignIn extends Component {
                 name="user"
                 autoComplete="user"
                 autoFocus
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <AccountCircle />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <AccountCircle />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
               />
               <TextField
@@ -192,22 +194,24 @@ class AllureDockerSignIn extends Component {
                 label="Password"
                 id="password"
                 autoComplete="current-password"
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        aria-label="toggle password visibility"
-                        onClick={this.handleClickShowPassword}
-                        onMouseDown={this.handleMouseDownPassword}
-                      >
-                        {this.state.passTextField.show ? (
-                          <Visibility />
-                        ) : (
+                slotProps={{
+                  input: {
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton
+                          aria-label="toggle password visibility"
+                          onClick={this.handleClickShowPassword}
+                          onMouseDown={this.handleMouseDownPassword}
+                        >
+                          {this.state.passTextField.show ? (
+                            <Visibility />
+                          ) : (
                             <VisibilityOff />
                           )}
-                      </IconButton>
-                    </InputAdornment>
-                  ),
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  },
                 }}
               />
 
@@ -227,7 +231,7 @@ class AllureDockerSignIn extends Component {
             </form>
             {isHomeAnOption}
           </div>
-          <Box mt={8}>
+          <Box sx={{ mt: 8 }}>
             <Copyright />
           </Box>
         </Container>
@@ -236,6 +240,6 @@ class AllureDockerSignIn extends Component {
   }
 }
 
-export default withStyles(styles, { withTheme: true })(
+export default withStyles(styles)(
   withRouter(AllureDockerSignIn)
 );

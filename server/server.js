@@ -2,7 +2,8 @@ const express = require("express");
 const app = express();
 const path = require("path");
 const fs = require("fs");
-const staticDir = __dirname;
+// Only the built UI is served; the server code itself lives outside the static directory
+const staticDir = process.env.STATIC_DIR || path.resolve(__dirname, "..", "ui");
 const routerVersion = express.Router();
 const routerConfig = express.Router();
 const urlPrefix = process.env.URL_PREFIX;
@@ -61,7 +62,8 @@ routerConfig.get("/", (req, res) => {
 
 app.use("/", express.static(staticDir));
 app.use(prefix, express.static(staticDir));
-app.get("*", (req, res) => {
+// Express 5 (path-to-regexp v8) requires named wildcards; "/{*splat}" also matches "/"
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.resolve(staticDir, "index.html"));
 });
 

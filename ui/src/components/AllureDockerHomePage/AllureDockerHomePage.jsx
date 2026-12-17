@@ -4,7 +4,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 
 const styles = (theme) => ({
   root: {
@@ -31,7 +31,7 @@ class AllureDockerHomePage extends Component {
       <React.Fragment>
         <CssBaseline />
         <Grid container spacing={8}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Paper className={classes.paper}>
               <div style={{ height: "100%" }} align="center">
                 <Assessment color="primary" sx={{ fontSize: 128, my: 2 }} />
@@ -46,4 +46,4 @@ class AllureDockerHomePage extends Component {
     );
   }
 }
-export default withStyles(styles, { withTheme: true })(AllureDockerHomePage);
+export default withStyles(styles)(AllureDockerHomePage);

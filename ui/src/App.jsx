@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import "./App.css";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 
 import { setViewerRole } from "./utility/user-actions";
 import AllureDockerSigIn from "./components/AllureDockerSigIn/AllureDockerSigIn";

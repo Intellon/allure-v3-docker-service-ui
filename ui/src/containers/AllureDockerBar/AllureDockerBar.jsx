@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import clsx from "clsx";
 import AppBar from "@mui/material/AppBar";
 import CssBaseline from "@mui/material/CssBaseline";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 
 import AllureDockerMobileMenu from "../../components/AllureDockerMobileMenu/AllureDockerMobileMenu";
 import AllureDockerToolbar from "../../components/AllureDockerToolbar/AllureDockerToolbar";
@@ -126,4 +126,4 @@ class AllureDockerBar extends Component {
   }
 }
 
-export default withStyles(styles, { withTheme: true })(AllureDockerBar);
+export default withStyles(styles)(AllureDockerBar);

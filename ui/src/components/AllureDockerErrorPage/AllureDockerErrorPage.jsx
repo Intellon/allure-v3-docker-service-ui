@@ -4,7 +4,7 @@ import Grid from "@mui/material/Grid";
 import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 
 const styles = (theme) => ({
   root: {
@@ -54,7 +54,7 @@ class AllureDockerErrorPage extends Component {
       <React.Fragment>
         <CssBaseline />
         <Grid container spacing={8}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Paper className={classes.paper}>
               <Typography variant="h1" gutterBottom align="center">
                 {this.props.error.status}
@@ -66,8 +66,8 @@ class AllureDockerErrorPage extends Component {
               <Typography
                 variant="body1"
                 gutterBottom
-                paragraph
                 align="justify"
+                sx={{ mb: 2 }}
               >
                 {this.props.error.stackTrace}
               </Typography>
@@ -78,4 +78,4 @@ class AllureDockerErrorPage extends Component {
     );
   }
 }
-export default withStyles(styles, { withTheme: true })(AllureDockerErrorPage);
+export default withStyles(styles)(AllureDockerErrorPage);

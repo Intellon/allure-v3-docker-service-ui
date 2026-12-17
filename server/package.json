@@ -1,8 +1,11 @@
 {
   "name": "allure-docker-service-ui-server",
-  "version": "3.3.1",
+  "version": "3.34.1",
   "private": true,
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

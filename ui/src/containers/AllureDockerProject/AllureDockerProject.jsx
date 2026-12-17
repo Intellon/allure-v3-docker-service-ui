@@ -31,7 +31,7 @@ import PlayArrow from "@mui/icons-material/PlayArrow";
 import Refresh from "@mui/icons-material/Refresh";
 
 import { withRouter } from "../../utility/withRouter";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 
 import axios from "../../api/axios-allure-docker";
 import AllureDockerReportsDropDown from "../../components/AllureDockerReportsDropDown/AllureDockerReportsDropDown";
@@ -304,10 +304,12 @@ class AllureDockerProject extends Component {
           <Stack
             direction={{ xs: "column", md: "row" }}
             spacing={1.5}
-            alignItems={{ xs: "stretch", md: "center" }}
-            justifyContent="space-between"
+            sx={{
+              alignItems: { xs: "stretch", md: "center" },
+              justifyContent: "space-between",
+            }}
           >
-            <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap">
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
               <Typography variant="h5" sx={{ fontWeight: 600, mr: 1 }}>
                 {projectId}
               </Typography>
@@ -325,7 +327,7 @@ class AllureDockerProject extends Component {
               </Tooltip>
               <ClickAwayListener onClickAway={this.closeCopyToolTip}>
                 <Tooltip
-                  PopperProps={{ disablePortal: true }}
+                  slotProps={{ popper: { disablePortal: true } }}
                   onClose={this.closeCopyToolTip}
                   open={this.state.openCopyToolTip}
                   disableFocusListener
@@ -360,7 +362,7 @@ class AllureDockerProject extends Component {
               </Tooltip>
             </Stack>
 
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
               {isLatestView && (
                 <>
                   <Button
@@ -541,6 +543,6 @@ class AllureDockerProject extends Component {
   }
 }
 
-export default withStyles(styles, { withTheme: true })(
+export default withStyles(styles)(
   withRouter(AllureDockerProject)
 );

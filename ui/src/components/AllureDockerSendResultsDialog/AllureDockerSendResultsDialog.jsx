@@ -7,7 +7,7 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import FormHelperText from "@mui/material/FormHelperText";
 import Select from "@mui/material/Select";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 import { withRouter } from "../../utility/withRouter";
 
 import axios from "../../api/axios-allure-docker";
@@ -170,6 +170,6 @@ class AllureDockerSendResultsDialog extends Component {
   }
 }
 
-export default withStyles(styles, { withTheme: true })(
+export default withStyles(styles)(
   withRouter(AllureDockerSendResultsDialog)
 );
