@@ -40,4 +40,4 @@ echo "ALLURE_UI_VERSION: $VERSION"
 cat $ROOT/.env
 echo $CONFIG_JSON > $ROOT/ui/config.json
 
-URL_PREFIX="${URL_PREFIX}" node $ROOT/ui/server.js
+URL_PREFIX="${URL_PREFIX}" node $ROOT/server/server.js

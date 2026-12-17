@@ -45,14 +45,14 @@ ENV ROOT=/app
 
 WORKDIR $ROOT
 COPY --chown=node:node --from=builder /code/dist $ROOT/ui
-COPY --chown=node:node server $ROOT/ui
+COPY --chown=node:node server $ROOT/server
 COPY --chown=node:node scripts $ROOT
 COPY --chown=node:node ui/generate_env_file.sh $ROOT
 
 RUN echo "${VERSION}" > $ROOT/ui/ui_version && \
     echo "ALLURE_DOCKER_SERVICE_UI_VERSION:" $(cat $ROOT/ui/ui_version) && \
     chmod +x $ROOT/*.sh && \
-    npm ci --omit=dev --no-audit --no-fund --prefix $ROOT/ui && \
+    npm ci --omit=dev --no-audit --no-fund --prefix $ROOT/server && \
     npm cache clean --force
 
 RUN chown -R node:node $ROOT

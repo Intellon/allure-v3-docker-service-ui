@@ -2,7 +2,8 @@ const express = require("express");
 const app = express();
 const path = require("path");
 const fs = require("fs");
-const staticDir = __dirname;
+// Only the built UI is served; the server code itself lives outside the static directory
+const staticDir = process.env.STATIC_DIR || path.resolve(__dirname, "..", "ui");
 const routerVersion = express.Router();
 const routerConfig = express.Router();
 const urlPrefix = process.env.URL_PREFIX;
