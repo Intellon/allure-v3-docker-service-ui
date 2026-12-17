@@ -1,35 +1,59 @@
+# Local development: builds BOTH images from source (this repo + sibling checkout of
+# allure-v3-docker-service) and runs them together.
+#
+#   docker compose -f docker-compose-dev.yml up -d --build
+#
+# Architecture: no "platform" is pinned, so Docker detects the host and builds/runs
+# natively (linux/arm64 on Apple Silicon, linux/amd64 on Intel/AMD).
+# Force a specific architecture, e.g. to reproduce the amd64 CI image (emulated, slower):
+#
+#   DOCKER_DEFAULT_PLATFORM=linux/amd64 docker compose -f docker-compose-dev.yml up -d --build
+#
+# The sibling repo is expected next to this one; override its location with
+#   ALLURE_API_REPO=/path/to/allure-v3-docker-service
+
 services:
-  allure-docker-service-ui:
+  allure-ui:
+    image: allure-docker-service-ui:local
     build:
       context: .
       dockerfile: docker/Dockerfile
       args:
-        BUILD_DATE: "na"
-        VERSION: "na"
-        VCS_REF: "na"
+        VERSION: 3.34.1
     environment:
       ALLURE_DOCKER_PUBLIC_API_URL: "http://localhost:7272"
       ALLURE_DOCKER_PUBLIC_API_URL_PREFIX: ""
       #URL_PREFIX: "/my-prefix"
     ports:
       - "7474:5252"
+    depends_on:
+      - allure
 
   allure:
-    image: "ghcr.io/intellon/allure-docker-service"
+    image: allure-docker-service:local
+    build:
+      context: ${ALLURE_API_REPO:-../allure-v3-docker-service}
+      dockerfile: docker/Dockerfile
+      args:
+        ALLURE_RELEASE: 3.34.1
+        BUILD_VERSION: 3.34.1
     environment:
+      DEV_MODE: 0
       CHECK_RESULTS_EVERY_SECONDS: NONE
       KEEP_HISTORY: 1
-      KEEP_HISTORY_LATEST: 12
+      KEEP_HISTORY_LATEST: 5
+      #URL_PREFIX: "/my-prefix"
+      SECURITY_USER: "my_username"
+      SECURITY_PASS: "my_password"
+      SECURITY_VIEWER_USER: "view_user"
+      SECURITY_VIEWER_PASS: "view_pass"
       SECURITY_ENABLED: 0
-      #SECURITY_USER: my_username
-      #SECURITY_PASS: my_password
-      #SECURITY_VIEWER_USER: "view_user"
-      #SECURITY_VIEWER_PASS: "view_pass"
-      #MAKE_VIEWER_ENDPOINTS_PUBLIC: 1
-      #URL_PREFIX: /my-prefix
-      #ACCESS_TOKEN_EXPIRES_IN_SECONDS: 10
-      #REFRESH_TOKEN_EXPIRES_IN_SECONDS: 10
+      MAKE_VIEWER_ENDPOINTS_PUBLIC: 0
+      OPTIMIZE_STORAGE: 0
+      API_RESPONSE_LESS_VERBOSE: 0
+      TLS: 0
     ports:
       - "7272:5050"
     volumes:
-      - ${PWD}/projects:/app/projects
+      - ./allure-results:/app/allure-results
+      - ./projects:/app/projects
