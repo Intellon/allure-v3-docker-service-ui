@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version tag to publish (e.g. 3.3.1)"
+        description: "Version tag to publish (e.g. 3.34.1)"
         required: true
       latest:
         description: "Also tag as latest?"
@@ -31,12 +31,12 @@ jobs:
 
     steps:
       - name: Pulling code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparing
         id: prepare
         run: |
-          DOCKER_PLATFORMS=linux/amd64,linux/arm64,linux/arm/v7
+          DOCKER_PLATFORMS=linux/amd64,linux/arm64
           VERSION=na
           PUSH=false
           CREATE_RELEASE=false
@@ -76,10 +76,10 @@ jobs:
             ${TAGS} --file docker/Dockerfile ." >> $GITHUB_OUTPUT
 
       - name: Setting up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Setting up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Docker Building
         run: |
@@ -87,7 +87,7 @@ jobs:
 
       - name: Login to GitHub Container Registry
         if: success() && steps.prepare.outputs.push == 'true'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -105,7 +105,7 @@ jobs:
 
       - name: Create GitHub Release
         if: success() && steps.prepare.outputs.create_release == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.prepare.outputs.version }}
           target_commitish: ${{ github.sha }}
@@ -116,7 +116,7 @@ jobs:
             docker pull ghcr.io/${{ env.IMAGE_NAME }}:${{ steps.prepare.outputs.version }}
             ```
 
-            **Platforms:** linux/amd64, linux/arm64, linux/arm/v7
+            **Platforms:** linux/amd64, linux/arm64
           draft: false
           prerelease: ${{ contains(steps.prepare.outputs.version, 'beta') }}
           generate_release_notes: true

@@ -1,6 +1,6 @@
 import React, { Component } from "react";
-import { withStyles } from "@mui/styles";
-import Alert from "@mui/lab/Alert";
+import { withStyles } from "../../utility/withStyles";
+import Alert from "@mui/material/Alert";
 import Snackbar from "@mui/material/Snackbar";
 
 const styles = (theme) => ({
@@ -39,4 +39,4 @@ class AllureDockerSnackBar extends Component {
     );
   }
 }
-export default withStyles(styles, { withTheme: true })(AllureDockerSnackBar);
+export default withStyles(styles)(AllureDockerSnackBar);

@@ -172,9 +172,9 @@ class AllureDockerReportFullView extends Component {
         <Stack
           direction="row"
           spacing={1}
-          alignItems="center"
-          justifyContent="flex-end"
           sx={{
+            alignItems: "center",
+            justifyContent: "flex-end",
             px: 1,
             py: 0.5,
             borderBottom: 1,

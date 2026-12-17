@@ -1,15 +1,15 @@
 import React from "react";
 
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
 import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
 
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { withRouter } from "../../utility/withRouter";
 
 const drawerWidth = 260;
@@ -51,9 +51,9 @@ const allureDockerProjectsSideDrawer = (props) => {
         key={key}
         style={{ color: "inherit", textDecoration: "inherit" }}
       >
-        <ListItem button id={key} onClick={() => props.selectProject(key)} className={classes.listItem}>
+        <ListItemButton id={key} onClick={() => props.selectProject(key)} className={classes.listItem}>
           <ListItemText primary={key} />
-        </ListItem>
+        </ListItemButton>
       </Link>
     );
   }
@@ -79,6 +79,6 @@ const allureDockerProjectsSideDrawer = (props) => {
   );
 };
 
-export default withStyles(styles, { withTheme: true })(
+export default withStyles(styles)(
   withRouter(allureDockerProjectsSideDrawer)
 );

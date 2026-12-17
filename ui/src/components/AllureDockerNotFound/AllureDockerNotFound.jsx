@@ -3,7 +3,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 
 const styles = (theme) => ({
   root: {
@@ -29,7 +29,7 @@ class AllureDockerNotFound extends Component {
       <React.Fragment>
         <CssBaseline />
         <Grid container spacing={8}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Paper className={classes.paper}>
               <Typography variant="h1" gutterBottom align="center">
                 PAGE NOT FOUND
@@ -42,4 +42,4 @@ class AllureDockerNotFound extends Component {
   }
 }
 
-export default withStyles(styles, { withTheme: true })(AllureDockerNotFound);
+export default withStyles(styles)(AllureDockerNotFound);

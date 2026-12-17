@@ -8,7 +8,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import FormHelperText from "@mui/material/FormHelperText";
 import TextField from "@mui/material/TextField";
 import { withRouter } from "../../utility/withRouter";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 
 import axios from "../../api/axios-allure-docker";
 import { redirect } from "../../utility/navigate";
@@ -107,8 +107,10 @@ class AllureDockerNewProjectDialog extends Component {
             onChange={this.handleProjectIdTextFieldChange}
             fullWidth
             aria-describedby="component-error-project-id"
-            InputLabelProps={{
-              className: classes.formLabel,
+            slotProps={{
+              inputLabel: {
+                className: classes.formLabel,
+              },
             }}
           />
           <FormHelperText id="component-error-project-id">
@@ -127,6 +129,6 @@ class AllureDockerNewProjectDialog extends Component {
     );
   }
 }
-export default withStyles(styles, { withTheme: true })(
+export default withStyles(styles)(
   withRouter(AllureDockerNewProjectDialog)
 );

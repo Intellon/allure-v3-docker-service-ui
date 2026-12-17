@@ -61,7 +61,8 @@ routerConfig.get("/", (req, res) => {
 
 app.use("/", express.static(staticDir));
 app.use(prefix, express.static(staticDir));
-app.get("*", (req, res) => {
+// Express 5 (path-to-regexp v8) requires named wildcards; "/{*splat}" also matches "/"
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.resolve(staticDir, "index.html"));
 });
 

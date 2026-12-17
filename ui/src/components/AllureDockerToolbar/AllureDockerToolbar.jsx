@@ -1,10 +1,10 @@
 import React, { Component } from "react";
 import clsx from "clsx";
 import { alpha } from "@mui/material/styles";
-import { withStyles } from "@mui/styles";
+import { withStyles } from "../../utility/withStyles";
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import AddCircle from "@mui/icons-material/AddCircle";
-import Autocomplete from "@mui/lab/Autocomplete";
+import Autocomplete from "@mui/material/Autocomplete";
 import Divider from "@mui/material/Divider";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import HomeIcon from "@mui/icons-material/Home";
@@ -222,15 +222,18 @@ class AllureDockerToolbar extends Component {
                 placeholder="Project ID..."
                 margin="none"
                 variant="standard"
-                InputProps={{
-                  ...params.InputProps,
-                  disableUnderline: true,
-                  startAdornment: (
-                    <React.Fragment>
-                      <SearchIcon style={{ marginRight: 8, opacity: 0.7 }} />
-                      {params.InputProps.startAdornment}
-                    </React.Fragment>
-                  ),
+                slotProps={{
+                  ...params.slotProps,
+                  input: {
+                    ...params.slotProps.input,
+                    disableUnderline: true,
+                    startAdornment: (
+                      <React.Fragment>
+                        <SearchIcon style={{ marginRight: 8, opacity: 0.7 }} />
+                        {params.slotProps.input.startAdornment}
+                      </React.Fragment>
+                    ),
+                  },
                 }}
               />
             )}
@@ -309,6 +312,6 @@ class AllureDockerToolbar extends Component {
   }
 }
 
-export default withStyles(styles, { withTheme: true })(
+export default withStyles(styles)(
   withRouter(AllureDockerToolbar)
 );
