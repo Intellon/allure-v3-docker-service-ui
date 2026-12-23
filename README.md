@@ -1,6 +1,6 @@
 # Allure Docker Service UI
 
-[![Build](https://github.com/Intellon/allure-v3-docker-service-ui/actions/workflows/docker-publish.yml/badge.svg?branch=main)](https://github.com/Intellon/allure-v3-docker-service-ui/actions?query=branch%3Amain)
+[![Build](https://github.com/Intellon/allure-v3-docker-service-ui/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/Intellon/allure-v3-docker-service-ui/actions/workflows/docker-publish.yml)
 
 UI for the [Allure Docker Service](https://github.com/Intellon/allure-v3-docker-service) API. Built with React 19, MUI 9, React Router 8, Vite 8.
 
